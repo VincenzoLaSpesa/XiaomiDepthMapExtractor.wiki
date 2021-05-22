@@ -6,8 +6,6 @@ Most of the first hand information I have comes from my phone: a `Xiaomi Redmi N
 As the main project this wiki is a work in progress and reflects my current knowledge of the tecnology.
 I still don't understand many things and, even worse, I'm not really sure I understood correctly the others.
 
-_This wiki contains sample images, so it's bigger than it seems_
-
 ## Index
 - [Index](#index)
 - [About the cameras](#about-the-cameras)
@@ -15,8 +13,13 @@ _This wiki contains sample images, so it's bigger than it seems_
 - [What should we find inside a photo with depthmap?](#what-should-we-find-inside-a-photo-with-depthmap)
 - [How does Xiaomi serializes the deptmap?](#how-does-xiaomi-serializes-the-deptmap)
 - [The depth format](#the-depth-format)
-  - [Format for the main camera, the known one](#format-for-the-main-camera-the-known-one)
+  - [Format for the main camera, PMPD](#format-for-the-main-camera-pmpd)
   - [Format for the wide camera, the unknown one](#format-for-the-wide-camera-the-unknown-one)
+  - [Format for the wide camera, the other unknown one](#format-for-the-wide-camera-the-other-unknown-one)
+- [Sample data](#sample-data)
+- [References and tools](#references-and-tools)
+  - [References](#references)
+  - [Tools](#tools)
 
 ## About the cameras
 
@@ -68,7 +71,7 @@ Usually inside a depth photo we can find:
 How to serialize these component is not a standard. Google Pixel format is probably the best documented one and I will use it as a starting point for understanding the Xiaomi's one.
 
 ## How does Xiaomi serializes the deptmap?
-**Just in my phone i've found 2 different format of depthmap, i currently understand just one of them.**
+**Just in my phone I've found 2 different formats of depthmap, a third one I discovered in another phone. I currently understand just one of them.**
 
 A photo with depth image contains 3 sub-images inside:
 
@@ -98,22 +101,60 @@ The field **depthlength** is the lenght of the trailed depthmap.
 
 I've currently found 2 different format used by the 2 different hd color camera.
 
-### Format for the main camera, the known one
-When the main one is used (the "wide" lens) the deptmap created starts with the string `PMPD`.
+### Format for the main camera, PMPD
+When the main one is used (the "wide" lens) the depthmap created starts with the string `PMPD`.
 The data are sparse and not compressed. I have a Kaitai grammar for it that is the main reference.
 You can find the grammar in https://github.com/VincenzoLaSpesa/XiaomiDepthMapExtractor/blob/master/xiaomi_depthmap.ksy.yaml
 
-@TODO describe it 
+![Kaitai grammar for the PMPD format](./img/Formato1.png)
+
+- The depthmap starts with 2080 bytes of headers
+- The second part seems to be a confidence map
+    - Every sector of the confidence map starts with 128 bytes of padding followed by 1kb of data. There is no end-of-sector delimiter so the only way to understand when the maps ends is checking if the following sector starts with the padding.
+    - I'm still not able to understand the data
+- After the confidence map the rest of the file is the actual depthmap, serialized as a raw bitmap of 8bit pixels.
 
 ### Format for the wide camera, the unknown one
 When the `ultrawide` lens is used as main camera the format is totally different and it's compressed.
 The depth file starts with:
 
-        Hex View  00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F
+    Hex View  00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F
 
-        00000000  10 00 FF FF C0 03 00 00  D0 02 00 00 C0 03 00 00  ................
-        00000010  00 00 00 00 8C CE D4 18  4B 43 4E 5C ED 79 F2 B4  ........KCN\.y..
-        00000020  2F E8 43 C4 82 8B BC 76  BF 2C 8B 93 17 D3 70 34  /.C....v.,....p4
-        00000030  D6 55 C9 90 35 A6 41 7D  47 49 BB D1 C9 6D 1F CF  .U..5.A}GI...m..
-        00000040  58 74 E4 26 70 26 48 9F  38 84 3C 18 55 71 E6 25  Xt.&p&H.8.<.Uq.%
+    00000000  10 00 FF FF C0 03 00 00  D0 02 00 00 C0 03 00 00  ................
+    00000010  00 00 00 00 8C CE D4 18  4B 43 4E 5C ED 79 F2 B4  ........KCN\.y..
+    00000020  2F E8 43 C4 82 8B BC 76  BF 2C 8B 93 17 D3 70 34  /.C....v.,....p4
+    00000030  D6 55 C9 90 35 A6 41 7D  47 49 BB D1 C9 6D 1F CF  .U..5.A}GI...m..
+    00000040  58 74 E4 26 70 26 48 9F  38 84 3C 18 55 71 E6 25  Xt.&p&H.8.<.Uq.%
 
+### Format for the wide camera, the other unknown one 
+
+Xiaomi Mi 10 seems to use another format, it starts with:
+
+    Hex View  00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F
+
+    00000000  ED FF 00 00 F1 FF 00 00  01 00 00 00 EE FF 00 00  íÿ..ñÿ......îÿ..
+    00000010  00 01 00 00 CF FF 00 00  00 00 00 00 BE FF 00 00  ....Ïÿ......¾ÿ..
+    00000020  01 00 00 00 BF FF 00 00  00 F9 15 00 B0 FF 00 00  ....¿ÿ...ù..°ÿ..
+    00000030  00 00 00 00 B1 FF 00 00  20 03 00 00 B2 FF 00 00  ....±ÿ.. ...²ÿ..
+    00000040  C2 01 00 00 B3 FF 00 00  01 00 00 00 B4 FF 00 00  Â...³ÿ......´ÿ..
+
+I'm still not able to parse it but it seems not compressed and it maybe similar to the PMPD format
+
+## Sample data
+
+@TODO Put links
+
+## References and tools
+
+### References
+- About the jpeg format
+  - Jpeg chart in the Corkami project https://github.com/corkami , https://raw.githubusercontent.com/corkami/pics/master/binary/JPG.png
+  - About the jpeg markers http://lad.dsc.ufcg.edu.br/multimidia/jpegmarker.pdf
+- How to crack a Binary File Format https://www.iwriteiam.nl/Ha_HTCABFF.html#req
+
+### Tools
+- **Exiftool**: commandline exif tool extractor https://exiftool.org/
+- **ImHex**: currently the best open source HexEditor I'm aware of https://github.com/WerWolv/ImHex 
+- **wxHexEditor**: another good cross platform, open source hex editor http://www.wxhexeditor.org/
+- **Kaitai**: A parser for binary formats https://kaitai.io/
+- **Hobbits**: a software platform for analyzing, processing, and visualizing bits. With a nice GUI https://mahlet-inc.github.io/ https://github.com/Mahlet-Inc/hobbits
