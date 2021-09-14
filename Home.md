@@ -143,8 +143,8 @@ I'm still not able to parse it but it seems not compressed and it maybe similar 
 
 ### Images in supported formats
 
-- [Sephirot the cat](https://raw.githubusercontent.com/wiki/VincenzoLaSpesa/XiaomiDepthMapExtractor/data/Gatto.png) Made with Redmi Note 9 Pro
-- [Teapot](https://raw.githubusercontent.com/wiki/VincenzoLaSpesa/XiaomiDepthMapExtractor/data/Teapot.png) Made with Redmi Note 9 Pro
+- [Sephirot the cat](https://raw.githubusercontent.com/wiki/VincenzoLaSpesa/XiaomiDepthMapExtractor/data/Gatto.jpg) Made with Redmi Note 9 Pro
+- [Teapot](https://raw.githubusercontent.com/wiki/VincenzoLaSpesa/XiaomiDepthMapExtractor/data/Teapot.jpg) Made with Redmi Note 9 Pro
 - [Xiaomi Poco F3](https://raw.githubusercontent.com/wiki/VincenzoLaSpesa/XiaomiDepthMapExtractor/data/Solaris.jpg) Made with Xiaomi Poco F3
 
 
