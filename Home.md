@@ -47,14 +47,13 @@ and the photo will have depth information.
 The shutter icon will be displayed in the gallery too.
 
 ![A sample photo and its depthmap](./img/Collage.jpg)
-This photo is not in the files, use Gatto.jpg for testing.
 
 If there is not enough information for the depth sensor ( everything is too far away, not enough light, you covered the sensor because you wanted to try) no depth information will be included in the file.
 The phone probably uses not just the depth sensor data but also the color data and the information used by the PDAF for the autofocus for improving the depthmap.
 
-It's even possible to estimate the depth with just a single PDAF capable color sensor ( as Google Pixel 2 does https://ai.googleblog.com/2017/10/portrait-mode-on-pixel-2-and-pixel-2-xl.html), the data can be improved even more used machile learning ( as Google Pixel 3 does https://ai.googleblog.com/2018/11/learning-to-predict-depth-on-pixel-3.html).
-
 > Welcome to the new world of software-defined cameras and computational photography!
+
+It's even possible to estimate the depth with just a single PDAF capable color sensor ( as Google Pixel 2 does https://ai.googleblog.com/2017/10/portrait-mode-on-pixel-2-and-pixel-2-xl.html), the data can be improved even more used machile learning ( as Google Pixel 3 does https://ai.googleblog.com/2018/11/learning-to-predict-depth-on-pixel-3.html).
 
 But, as far as i know, the depth real data are needed for Xiaomi phones.
 
@@ -142,7 +141,16 @@ I'm still not able to parse it but it seems not compressed and it maybe similar 
 
 ## Sample data
 
-@TODO Put links
+### Images in supported formats
+
+- [Sephirot the cat](./data/Gatto.png) Made with Redmi Note 9 Pro
+- [Teapot](./data/Teapot.png) Made with Redmi Note 9 Pro
+- [Xiaomi Poco F3](./data/Solaris.jpg) Made with Xiaomi Poco F3
+
+
+### Images in not supported formats
+- [Xiaomi Mi 10 T](./data/XiaomiMi10T_RearPortrait.jpg) Made with Xiaomi Mi 10 T
+
 
 ## References and tools
 
