@@ -166,3 +166,4 @@ I'm still not able to parse it but it seems not compressed and it maybe similar 
 - **wxHexEditor**: another good cross platform, open source hex editor http://www.wxhexeditor.org/
 - **Kaitai**: A parser for binary formats https://kaitai.io/
 - **Hobbits**: a software platform for analyzing, processing, and visualizing bits. With a nice GUI https://mahlet-inc.github.io/ https://github.com/Mahlet-Inc/hobbits
+- **Binwalk** a fast, easy to use tool for analyzing, reverse engineering, and extracting firmware images. Can be used for some analysis on non firmware files too https://github.com/ReFirmLabs/binwalk
